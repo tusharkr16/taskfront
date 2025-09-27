@@ -82,7 +82,7 @@ const validateToken = (token: string): User | null => {
 
 export const authApi = {
   async register(data: RegisterRequest): Promise<AuthResponse> {
-  const response = await fetch('http://localhost:4000/api/auth/register', {
+  const response = await fetch('https://taskbackendd-ecea.onrender.com/api/auth/register', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json'
@@ -111,7 +111,7 @@ export const authApi = {
 
 
   async login(data: LoginRequest): Promise<AuthResponse> {
-  const response = await fetch('http://localhost:4000/api/auth/login', {
+  const response = await fetch('https://taskbackendd-ecea.onrender.com/api/auth/login', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -141,7 +141,7 @@ Cookies.set("token", JSON.stringify(token), { expires: expiresIn3Hours });
 export const studentsApi = {
 // studentsApi.getAll()
 async getAll(token: string): Promise<Student[]> {
-  const response = await fetch('http://localhost:4000/api/students/data', {
+  const response = await fetch('https://taskbackendd-ecea.onrender.com/api/students/data', {
     method: 'GET',
     headers: {
       'Authorization': `Bearer ${token}`,
@@ -199,7 +199,7 @@ async getAll(token: string): Promise<Student[]> {
 //     return newStudent;
 //   },
 async create(data: CreateStudentRequest, token: string): Promise<Student> {
-  const response = await fetch('http://localhost:4000/api/students', {
+  const response = await fetch('https://taskbackendd-ecea.onrender.com/api/students', {
     method: 'POST',
     headers: {
       'Authorization': `Bearer ${token}`,
